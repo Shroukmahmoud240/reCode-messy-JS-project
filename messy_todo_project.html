@@ -1,0 +1,175 @@
+<!-- 
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Messy ToDo</title>
+</head>
+<body>
+  <h1>Todo List</h1>
+  <input id="taskInput" type="text">
+  <button onclick="addTask()">Add Task</button>
+  <ul id="taskList"></ul>
+
+  <script>
+    var data = [];
+    var counter = 0;
+
+    function addTask() {
+      var a = document.getElementById("taskInput");
+      var task = a.value;
+      if (task !== "" && task !== " ") {
+        data[counter] = {
+          id: counter,
+          name: task,
+          done: false
+        };
+        counter++;
+        a.value = "";
+        b();
+      }
+    }
+
+    function b() {
+      var ul = document.getElementById("taskList");
+      ul.innerHTML = "";
+      for (let j = 0; j < data.length; j++) {
+        if (typeof data[j] !== "undefined") {
+          var li = document.createElement("li");
+          li.innerHTML = data[j].name + 
+            " <button onclick='toggle(" + j + ")'>Toggle</button> " +
+            " <button onclick='deleteTask(" + j + ")'>Delete</button>";
+          if (data[j].done === true) {
+            li.style.textDecoration = "line-through";
+          }
+          ul.appendChild(li);
+        }
+      }
+    }
+
+    function toggle(index) {
+      if (data[index].done === false) {
+        data[index].done = true;
+      } else {
+        data[index].done = false;
+      }
+      b();
+    }
+
+    function deleteTask(i) {
+      data[i] = undefined; // BAD PRACTICE: Leaves holes in array
+      b();
+    }
+
+    // Extra confusing logic
+    setInterval(() => {
+      var allDone = true;
+      for (var z = 0; z < data.length; z++) {
+        if (data[z] && data[z].done === false) {
+          allDone = false;
+        }
+      }
+      if (allDone && data.length > 0) {
+        console.log("All tasks done!");
+      }
+    }, 10000);
+
+  </script>
+</body>
+</html> -->
+
+
+
+<!-- NEW CODE -->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Messy ToDo</title>
+    <style>
+      
+      .conainer{
+        width: 300px;
+        margin: auto;
+        text-align: center;
+      }
+        button {
+          background-color: rgba(165, 42, 42, 0.66);
+          width: 100px;
+          height: 30px;
+          border: none;
+          border-radius: 20px;
+        }
+        button:hover{
+          background-color: brown;
+          border: 1px solid rgb(87, 12, 12);
+        }
+      </style>
+  </head>
+  <body>
+  <div class="conainer">
+      <h1>Todo List</h1>
+    <input id="taskInput" type="text" />
+    <button onclick="addTask()" id="addBTN">Add Task</button>
+    <ul id="taskList"></ul>
+  </div>
+
+    <script>
+      var data = [];
+      var ul = document.getElementById("taskList");
+      var a = document.getElementById("taskInput");
+      function addTask() {
+        var task = a.value;
+        if (task !== "" && task !== " ") {
+          var newTask={
+          id: data.length,
+          name: task,
+          done: false
+          };
+          data.push(newTask);
+          a.value = "";
+        }
+         display();
+      }
+  function display() {
+    var container = "";
+      for (let j = 0; j < data.length; j++) {
+        container += `   
+          <li id="li${j}"> 
+            ${data[j].name} 
+            <button onclick='toggle(${j})'>Toggle</button>
+            <button onclick='deleteTask(${j})'>Delete</button>
+          </li>
+        `;
+      }
+
+    ul.innerHTML = container; 
+
+      for (let j = 0; j < data.length; j++) {
+        if (data[j].done === true) {
+          var myLi = document.getElementById(`li${j}`);
+          myLi.style.textDecoration = "line-through";
+        }
+      }
+  }
+      function toggle(index) {
+      data[index].done = !(data[index].done);
+        display();
+      }
+      function deleteTask(index) {
+        data.splice(index, 1);
+        display();
+      }
+    setInterval(() => {
+      if (data.length > 0 && data.every(item => item.done)) {
+       var clearUl=window.confirm("All tasks are done >> do you want to clear your list ??");
+       if(clearUl){
+        data.splice(0);
+        console.log(data)
+        ul.innerHTML="";
+       }
+
+      }
+    }, 10000);
+    </script>
+  </body>
+</html>
